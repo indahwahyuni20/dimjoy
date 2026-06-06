@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dimjoy - Dimsum Goreng</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #fff9eb;
+        overflow-x: hidden;
+        color: #5a3900;
+      }
+
+      :root {
+        --yellow: #ffcc29;
+        --dark-yellow: #f4b400;
+        --cream: #fff4cf;
+        --brown: #5a3900;
+        --white: #ffffff;
+      }
+
+      /* ======================
+         NAVBAR
+      ====================== */
+      nav {
+        width: 100%;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        z-index: 999;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--dark-yellow);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: var(--brown);
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--dark-yellow);
+      }
+
+      /* ======================
+         HERO
+      ====================== */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        padding: 140px 8% 50px;
+        gap: 50px;
+        background: radial-gradient(circle at top right, #ffe27a 0%, transparent 30%), #fff9eb;
+      }
+
+      .hero-text h1 {
+        font-size: 70px;
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .hero-text span {
+        color: var(--dark-yellow);
+        display: block;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #6d603f;
+        margin-bottom: 30px;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+
+      .btn-primary {
+        background: var(--yellow);
+        color: var(--brown);
+        box-shadow: 0 10px 25px rgba(255, 204, 41, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px);
+      }
+
+      .btn-secondary {
+        border: 2px solid var(--yellow);
+        color: var(--brown);
+      }
+
+      .btn-secondary:hover {
+        background: var(--yellow);
+      }
+
+      .hero-image img {
+        width: 100%;
+        border-radius: 40px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+
+      /* ======================
+         SECTION TITLE
+      ====================== */
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title h2 {
+        font-size: 50px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #7a6a4a;
+      }
+
+      /* ======================
+         MENU
+      ====================== */
+      .menu {
+        padding: 100px 8%;
+        background: var(--cream);
+      }
+
+      .menu-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+      }
+
+      .menu-card {
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+      }
+
+      .menu-card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        transition: all 0.5s ease;
+      }
+
+      .menu-content {
+        padding: 30px;
+      }
+
+      .menu-content h3 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .menu-content p {
+        line-height: 1.8;
+        color: #6d603f;
+        margin-bottom: 20px;
+      }
+
+      .price {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--dark-yellow);
+      }
+
+      .special-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--yellow);
+        padding: 10px 18px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--brown);
+      }
+
+      /* ======================
+         TEAM
+      ====================== */
+      .team {
+        padding: 100px 8%;
+        background: #fff9eb;
+      }
+
+      .team-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .member {
+        text-align: center;
+        transition: all 0.4s ease;
+      }
+
+      .circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffd84d, #ffbf00);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(255, 204, 41, 0.4);
+        transition: all 0.4s ease;
+      }
+
+      .circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        transition: 0.4s ease;
+      }
+
+      .member:hover .circle img {
+        transform: scale(1.08);
+      }
+
+      /* ======================
+         ORDER
+      ====================== */
+      .order {
+        padding: 100px 8%;
+        background: linear-gradient(135deg, #ffd84d, #ffcc29);
+      }
+
+      .order-box {
+        background: white;
+        max-width: 900px;
+        margin: auto;
+        padding: 50px;
+        border-radius: 40px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      }
+
+      .order-box h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 45px;
+      }
+
+      form {
+        display: grid;
+        gap: 20px;
+      }
+
+      input, select, textarea {
+        padding: 18px;
+        border: none;
+        background: #fff7df;
+        border-radius: 15px;
+        font-size: 16px;
+        font-family: "Poppins", sans-serif;
+        outline: none;
+        width: 100%;
+      }
+
+      textarea {
+        resize: none;
+        height: 140px;
+      }
+
+      button {
+        padding: 18px;
+        border: none;
+        background: var(--yellow);
+        color: var(--brown);
+        border-radius: 15px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.03);
+      }
+
+      /* ======================
+         FOOTER
+      ====================== */
+      footer {
+        background: var(--brown);
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      /* ======================
+         RESPONSIVE
+      ====================== */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 50px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .section-title h2 {
+          font-size: 40px;
+        }
+
+        .order-box {
+          padding: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <nav>
+      <div class="logo">Dimjoy</div>
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#team">Tim</a></li>
+        <li><a href="#order">Pesan</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>
+          Dimsum Goreng
+          <span>Original, Keju & Mentai</span>
+        </h1>
+        <p>
+          Selamat datang di Dimjoy. Kami menghadirkan dimsum goreng premium
+          dengan cita rasa gurih, renyah, dan lezat. Tersedia menu original, keju, dan
+          menu spesial mentai dengan lelehan creamy yang nikmat.
+        </p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="#order" class="btn btn-secondary">Pesan Sekarang</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="dimsum.png" alt="Dimsum Original" />
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="section-title">
+        <h2>Menu Spesial Kami</h2>
+        <p>Dimsum goreng favorit dengan rasa premium</p>
+      </div>
+
+      <div class="menu-container">
+        <div class="menu-card">
+          <img src="dimsum.png" alt="Dimsum Original" />
+          <div class="menu-content">
+            <h3>Dimsum Original</h3>
+            <p>Dimsum goreng original dengan kulit renyah dan isian gurih yang nikmat di setiap gigitan.</p>
+            <div class="price">Rp 10.000</div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="special-tag">Menu Spesial</div>
+          <img src="chesze dimsum.png" alt="Dimsum Keju" />
+          <div class="menu-content">
+            <h3>Dimsum Keju</h3>
+            <p>Dimsum goreng dengan lelehan keju creamy yang membuat rasa semakin gurih dan spesial.</p>
+            <div class="price">Rp 10.000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team">
+      <div class="section-title">
+        <h2>Tim Dimjoy</h2>
+        <p>Kelompok kreatif pembuat dimsum terbaik</p>
+      </div>
+
+      <div class="team-container">
+        <div class="member">
+          <div class="circle">
+            <img src="adam.jpeg" alt="Adam" />
+          </div>
+          <h4>Adam</h4>
+          <p>Founder</p>
+        </div>
+
+        <div class="member">
+          <div class="circle">
+            <img src="aulia2.jpeg" alt="Aulia" />
+          </div>
+          <h4>Aulia</h4>
+          <p>Marketing - Media</p>
+        </div>
+
+        <div class="member">
+          <div class="circle">
+            <img src="indah.jpeg" alt="Indah" />
+          </div>
+          <h4>Indah</h4>
+          <p>Creative Team</p>
+        </div>
+
+        <div class="member">
+          <div class="circle">
+            <img src="Rudi.jpeg" alt="Rudi" />
+          </div>
+          <h4>Rudi</h4>
+          <p>Production</p>
+        </div>
+
+        <div class="member">
+          <div class="circle">
+            <img src="EGI.jpeg" alt="Egi" />
+          </div>
+          <h4>Egi</h4>
+          <p>Sales</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="order-box">
+        <h2>Form Pemesanan</h2>
+        <form id="orderForm">
+          <input type="text" id="nama" placeholder="Nama Lengkap" required />
+          <input type="tel" id="whatsapp" placeholder="Nomor WhatsApp Anda" required />
+          <select id="menuInput" required>
+            <option value="">Pilih Menu</option>
+            <option value="Dimsum Original">Dimsum Original</option>
+            <option value="Dimsum Keju">Dimsum Keju</option>
+            <option value="Dimsum Keju Mentai">Dimsum Keju Mentai</option>
+          </select>
+          <textarea id="alamat" placeholder="Alamat Pengiriman lengkap" required></textarea>
+          <button type="submit">Pesan Sekarang</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <h3>Dimjoy © 2026</h3>
+      <p>Dimsum goreng original & keju terbaik</p>
+    </footer>
+
+    <script>
+      /* =========================
+         ANIMASI MENU
+      ========================= */
+      const menuCards = document.querySelectorAll(".menu-card");
+      menuCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          card.style.transform = "translateY(-15px) scale(1.05)";
+          const img = card.querySelector("img");
+          if (img) img.style.transform = "scale(1.08) rotate(1deg)";
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "translateY(0) scale(1)";
+          const img = card.querySelector("img");
+          if (img) img.style.transform = "scale(1) rotate(0deg)";
+        });
+      });
+
+      /* =========================
+         ANIMASI TEAM
+      ========================= */
+      const members = document.querySelectorAll(".member");
+      members.forEach((member) => {
+        member.addEventListener("mouseenter", () => {
+          member.style.transform = "translateY(-15px) scale(1.08)";
+          const circle = member.querySelector(".circle");
+          if (circle) {
+            circle.style.transform = "scale(1.12)";
+            circle.style.boxShadow = "0 15px 35px rgba(255,204,41,0.6)";
+          }
+        });
+
+        member.addEventListener("mouseleave", () => {
+          member.style.transform = "translateY(0) scale(1)";
+          const circle = member.querySelector(".circle");
+          if (circle) {
+            circle.style.transform = "scale(1)";
+            circle.style.boxShadow = "0 10px 25px rgba(255,204,41,0.4)";
+          }
+        });
+      });
+
+      /* =========================
+         GERAK OTOMATIS TEAM
+      ========================= */
+      setInterval(() => {
+        members.forEach((member, index) => {
+          setTimeout(() => {
+            member.style.transform = "translateY(-8px)";
+            setTimeout(() => {
+              member.style.transform = "translateY(0)";
+            }, 500);
+          }, index * 200);
+        });
+      }, 4000);
+
+      /* =========================
+         LOGIKA FORM WA DIRECT
+      ========================= */
+      const form = document.getElementById("orderForm");
+      
+      // Catatan: Pastikan nomor di bawah ini adalah nomor WhatsApp Admin Dimjoy Anda
+      const NOMOR_ADMIN = "6287711266902"; 
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Mengambil data dari form input pembeli
+        const nama = document.getElementById("nama").value;
+        const whatsapp = document.getElementById("whatsapp").value;
+        const menu = document.getElementById("menuInput").value;
+        const alamat = document.getElementById("alamat").value;
+
+        // Membuat format isi chat pesan WhatsApp agar rapi saat diterima Admin
+        const teksWA = `Halo Admin Dimjoy, saya mau pesan! 🙌%0A%0A` +
+                       `*Nama Pembeli:* ${encodeURIComponent(nama)}%0A` +
+                       `*No. WhatsApp:* ${encodeURIComponent(whatsapp)}%0A` +
+                       `*Menu Pilihan:* ${encodeURIComponent(menu)}%0A` +
+                       `*Alamat Kirim:* ${encodeURIComponent(alamat)}`;
+
+        // Menggabungkan URL dasar WhatsApp API dengan nomor tujuan dan pesan teks
+        const urlWA = `https://wa.me/${NOMOR_ADMIN}?text=${teksWA}`;
+
+        // Membuka tab baru langsung menuju WhatsApp Admin
+        window.open(urlWA, "_blank");
+
+        // Mengosongkan form kembali setelah tombol di-klik
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
